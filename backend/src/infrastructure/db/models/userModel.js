@@ -22,9 +22,9 @@ const UserModel = db.define("User", {
         allowNull: false,
     },
     role: {
-        type: DataTypes.ENUM("user", "admin"),
+        type: DataTypes.ENUM("customer", "admin", "superadmin"),
         allowNull: false,
-        defaultValue: "user",
+        defaultValue: "customer",
     }
 }, {
     freezeTableName: true,

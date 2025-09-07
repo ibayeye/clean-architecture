@@ -1,5 +1,5 @@
 export class User {
-    constructor({ id, name, email, password, role = "user" }) {
+    constructor({ id, name, email, password, role = "customer" }) {
         this.id = id;
         this.name = name;
         this.email = email;

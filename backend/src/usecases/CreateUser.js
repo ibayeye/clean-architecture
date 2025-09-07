@@ -16,7 +16,7 @@ export class CreateUser {
             name: data.name,
             email: data.email,
             password: data.password,
-            role: "user"
+            role: "customer"
         });
 
         // simpan via repository (MySQL)

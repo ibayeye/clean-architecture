@@ -1,9 +1,14 @@
 import express from "express";
 import db from "../db/db.js";
 import userRoutes from "./routes/UserRoutes.js";
-import UserModel from "../db/models/userModel.js";
 import morgan from "morgan";
-import { seedAdmin } from "../db/seeders/seedAdmin.js";
+
+import UserModel from "../db/models/userModel.js";
+import StoreModel from "../db/models/storeModel.js";
+import ProductModel from "../db/models/productModel.js";
+import OrderModel from "../db/models/orderModel.js";
+import { seedSuperAdmin } from "../db/seeders/seedSuperAdmin.js";
+
 const app = express();
 
 // Middleware
@@ -18,7 +23,7 @@ app.use("/api", userRoutes);
     await db.sync({ alter: false });
 
     console.log("Database synced");
-    // await seedAdmin();
+    // await seedSuperAdmin();
 })();
 
 export default app;

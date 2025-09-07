@@ -1,14 +1,14 @@
 import bcrypt from "bcryptjs";
 import UserModel from "../models/userModel.js";
 
-export const seedAdmin = async () => {
+export const seedSuperAdmin = async () => {
     try {
         const email = process.env.ADMIN_EMAIL;
         const password = process.env.ADMIN_PASSWORD;
 
         const existingAdmin = await UserModel.findOne({ where: { email } });
         if (existingAdmin) {
-            console.log("Admin sudah ada, skip seeding.");
+            console.log("Super Admin sudah ada, skip seeding.");
             return;
         }
 
@@ -18,11 +18,11 @@ export const seedAdmin = async () => {
             name: "Super Admin",
             email,
             password: hash,
-            role: "admin"
+            role: "superadmin"
         });
 
-        console.log("Admin berhasil dibuat:", email);
+        console.log("Super Admin berhasil dibuat:", email);
     } catch (err) {
-        console.error("Gagal seeding admin:", err.message);
+        console.error("Gagal seeding super admin:", err.message);
     }
 };
